@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Samjho App</title>
+<style>
+body{font-family:system-ui;background:#fff1f2;margin:0;padding:16px}
+.card{max-width:650px;margin:auto;background:white;border-radius:20px;padding:20px;box-shadow:0 4px 20px #00000015}
+h1{text-align:center;color:#be185d}
+textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:8px 0;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:#db2777;color:white;font-size:18px;font-weight:700}
+#out{margin-top:16px;background:#fdf2f8;border-radius:14px;padding:14px;white-space:pre-wrap;line-height:1.7}
+.small{text-align:center;color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>📄 Document Samjho App 💗</h1>
+<p class="small">Avaghad document tak - ami soppa bhashet sangto!</p>
+<label>Bhasha nivad:</label>
+<select id="lang">
+<option value="mr">Marathi</option>
+<option value="hi">Hindi</option>
+<option value="en">English</option>
+</select>
+<label>Document cha text ithe tak:</label>
+<textarea id="txt" rows="7" placeholder="Ithe document cha text paste kar... उदा. tumhala notice aali aahe, 7 divsat uttar dyave..."></textarea>
+<button onclick="samjho()">Samjhun Sang 💗</button>
+<div id="out">Ithe soppa artha yeil...</div>
+<p class="small">Made by Snehal Kalamkar</p>
+</div>
+<script>
+function samjho(){
+let t=document.getElementById('txt').value.trim();
+let l=document.getElementById('lang').value;
+let out=document.getElementById('out');
+if(!t){out.innerText='Adhi document cha text tak na!';return;}
+let low=t.toLowerCase();
+let points=[];
+if(low.includes('notice')||low.includes('नोटीस')||low.includes('सूचना')) points.push('📌 He ek Notice aahe - mhanje sarkar / office ne tula mahiti dili aahe.');
+if(low.includes('7')||low.includes('दिवस')||low.includes('days')||low.includes('दिन')) points.push('⏰ Vel aahe - velat uttar de, ushir karu nako.');
+if(low.includes('aadhar')||low.includes('आधार')||low.includes('pan')||low.includes('पॅन')||low.includes('ration')||low.includes('रेशन')) points.push('🪪 Kagadpatra lagtil - Aadhar / PAN / Ration sarkhe purave tayar thev.');
+if(low.includes('fees')||low.includes('फी')||low.includes('शुल्क')||low.includes('payment')||low.includes('भुगतान')) points.push('💰 Paise bharayche aahet - pavti sambhalun thev.');
+if(low.includes('reject')||low.includes('नाकार')||low.includes('अस्वीकृत')) points.push('❌ Arj nakarla gela aahe - karan vachun punha arj karava lagel.');
+if(low.includes('approve')||low.includes('मंजूर')||low.includes('स्वीकृत')) points.push('✅ Arj manjur zala aahe - pudchi process suru hoil.');
+if(points.length==0) points.push('📌 Ya document madhe mahatvachi mahiti aahe. Khali dilela sampurna text shantpane vach.');
+let head=l=='mr'?'Soppa Arthat:\n\n':l=='hi'?'Saral Arth:\n\n':'Simple Meaning:\n\n';
+let tail=l=='mr'?'\n\n💗 Ghabru nako! Ek ek mudda bagh, velat kam kar.':'\n\n💗 Darna mat! Ek ek point dekho, time par kaam karo.';
+out.innerText=head+points.join('\n\n')+'\n\n--- Tumcha Text ---\n'+t+tail;
+}
+</script>
+</body>
+  </html>
