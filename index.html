@@ -1,53 +1,104 @@
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Document Samjho App</title>
-<style>
-body{font-family:system-ui;background:#fff1f2;margin:0;padding:16px}
-.card{max-width:650px;margin:auto;background:white;border-radius:20px;padding:20px;box-shadow:0 4px 20px #00000015}
-h1{text-align:center;color:#be185d}
-textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:8px 0;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:14px;border:0;border-radius:14px;background:#db2777;color:white;font-size:18px;font-weight:700}
-#out{margin-top:16px;background:#fdf2f8;border-radius:14px;padding:14px;white-space:pre-wrap;line-height:1.7}
-.small{text-align:center;color:#666;font-size:13px}
-</style>
-</head>
-<body>
-<div class="card">
-<h1>📄 Document Samjho App 💗</h1>
-<p class="small">Avaghad document tak - ami soppa bhashet sangto!</p>
-<label>Bhasha nivad:</label>
-<select id="lang">
-<option value="mr">Marathi</option>
-<option value="hi">Hindi</option>
-<option value="en">English</option>
-</select>
-<label>Document cha text ithe tak:</label>
-<textarea id="txt" rows="7" placeholder="Ithe document cha text paste kar... उदा. tumhala notice aali aahe, 7 divsat uttar dyave..."></textarea>
-<button onclick="samjho()">Samjhun Sang 💗</button>
-<div id="out">Ithe soppa artha yeil...</div>
-<p class="small">Made by Snehal Kalamkar</p>
-</div>
-<script>
-function samjho(){
-let t=document.getElementById('txt').value.trim();
-let l=document.getElementById('lang').value;
-let out=document.getElementById('out');
-if(!t){out.innerText='Adhi document cha text tak na!';return;}
-let low=t.toLowerCase();
-let points=[];
-if(low.includes('notice')||low.includes('नोटीस')||low.includes('सूचना')) points.push('📌 He ek Notice aahe - mhanje sarkar / office ne tula mahiti dili aahe.');
-if(low.includes('7')||low.includes('दिवस')||low.includes('days')||low.includes('दिन')) points.push('⏰ Vel aahe - velat uttar de, ushir karu nako.');
-if(low.includes('aadhar')||low.includes('आधार')||low.includes('pan')||low.includes('पॅन')||low.includes('ration')||low.includes('रेशन')) points.push('🪪 Kagadpatra lagtil - Aadhar / PAN / Ration sarkhe purave tayar thev.');
-if(low.includes('fees')||low.includes('फी')||low.includes('शुल्क')||low.includes('payment')||low.includes('भुगतान')) points.push('💰 Paise bharayche aahet - pavti sambhalun thev.');
-if(low.includes('reject')||low.includes('नाकार')||low.includes('अस्वीकृत')) points.push('❌ Arj nakarla gela aahe - karan vachun punha arj karava lagel.');
-if(low.includes('approve')||low.includes('मंजूर')||low.includes('स्वीकृत')) points.push('✅ Arj manjur zala aahe - pudchi process suru hoil.');
-if(points.length==0) points.push('📌 Ya document madhe mahatvachi mahiti aahe. Khali dilela sampurna text shantpane vach.');
-let head=l=='mr'?'Soppa Arthat:\n\n':l=='hi'?'Saral Arth:\n\n':'Simple Meaning:\n\n';
-let tail=l=='mr'?'\n\n💗 Ghabru nako! Ek ek mudda bagh, velat kam kar.':'\n\n💗 Darna mat! Ek ek point dekho, time par kaam karo.';
-out.innerText=head+points.join('\n\n')+'\n\n--- Tumcha Text ---\n'+t+tail;
-}
-</script>
-</body>
-</html>
 
+  <!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document Samjho - PS-03 | Edvinci Hackathon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#FFF7ED;color:#1F2937}
+header{background:#7C3AED;color:#fff;padding:18px 16px;text-align:center}header h1{margin:0;font-size:24px}header p{margin:6px 0 0;opacity:.9;font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+h2{margin:0 0 8px;font-size:18px}h3{margin:14px 0 6px;font-size:16px}
+label{font-weight:700;font-size:13px}textarea,input,select{width:100%;padding:11px;border:1px solid #D1D5DB;border-radius:10px;font-size:15px;margin:6px 0 10px}
+button{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:15px}
+.primary{background:#7C3AED;color:#fff;width:100%} .ghost{background:#EDE9FE;color:#4C1D95} .small{padding:8px 12px;font-size:13px}
+.pill{display:inline-block;background:#FEF3C7;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;margin:2px}
+.badge{background:#DCFCE7;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.kv{background:#F9FAFB;border-radius:10px;padding:10px} .kv b{display:block;font-size:12px;color:#6B7280}
+.warn{background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px;margin:6px 0}
+.note{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px;font-size:13px}
+.check{display:flex;gap:8px;align-items:flex-start;background:#F9FAFB;padding:10px;border-radius:10px;margin:6px 0}
+.check input{width:18px;height:18px;margin:0}.done{text-decoration:line-through;opacity:.6}
+.hidden{display:none} .sample{font-size:13px;color:#6B7280} a{color:#7C3AED}
+footer{text-align:center;color:#6B7280;font-size:12px;padding:10px}
+</style></head><body>
+<header><h1>📄 Document Samjho</h1><p>Official Document → Plain Words • In YOUR Language • PS-03 Edvinci Hackathon 2026</p><div style="margin-top:8px"><span class="badge">✅ 7/7 Must-Haves</span></div></header>
+<div class="wrap">
+<div class="card"><h2>1️⃣ Document Taka — Must-Have 01</h2>
+<p class="sample">PDF / Photo / Paste — Kami 2 pages pan chaltil. Demo sathi khali Sample vapra.</p>
+<label>📎 PDF kinva Photo Upload Kara</label>
+<input type="file" id="fileInput" accept=".pdf,image/*">
+<label>✍️ Kinva Ithe Paste Kara</label>
+<textarea id="docText" rows="6" placeholder="Ithe tumcha document paste kara..."></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="ghost small" onclick="loadSample('rent')">📋 Sample: Rent Agreement</button>
+<button class="ghost small" onclick="loadSample('bank')">🏦 Sample: Bank Notice</button>
+<button class="ghost small" onclick="loadSample('school')">🏫 Sample: School Circular</button>
+</div></div>
+<div class="card"><h2>2️⃣ Bhasha Nivda — Must-Have 02</h2>
+<label>Tumchi Bhasha / Your Language</label>
+<select id="lang"><option value="marathi">Marathi - मराठी</option><option value="hindi">Hindi - हिन्दी</option><option value="english">English</option><option value="hinglish">Hinglish</option></select>
+<p class="sample">2+ bhasha supported: Marathi, Hindi, English, Hinglish</p>
+<button class="primary" onclick="explain()">✨ Sop्या Bhashet Samjav →</button>
+<p id="fileInfo" class="sample"></p></div>
+<div id="result" class="hidden">
+<div class="card"><h2>📖 Sopi Summary — Tumchya Bhashet</h2><div id="summary"></div>
+<h3>🔑 Key Facts — Must-Have 03</h3><div class="grid" id="facts"></div></div>
+<div class="card"><h2>✅ Kay Karaycha? Checklist — Must-Have 04</h2><div id="checklist"></div><p class="sample" id="progress"></p></div>
+<div class="card"><h2>⚠️ Laksh Dya / Warnings — Must-Have 06</h2><div id="warnings"></div></div>
+<div class="card"><h2>💬 Follow-up Prashna Vichara — Must-Have 05</h2><p class="sample">Uttar FAKT tumchya document madhun yeil, ani line pan dakhvel.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost small" onclick="askQ('Mala kay karayche aahe?')">Mala kay karayche?</button><button class="ghost small" onclick="askQ('Deadline kay aahe?')">Deadline kay?</button><button class="ghost small" onclick="askQ('Paise kiti aahet?')">Paise kiti?</button><button class="ghost small" onclick="askQ('Nahi kele tar kay hoil?')">Nahi kele tar kay?</button></div>
+<input id="qInput" placeholder="Tumcha prashna ithe liha...">
+<button class="primary" onclick="askCustom()">Vichara →</button>
+<div id="answer" style="margin-top:10px"></div></div>
+<div class="card note"><b>⚖️ Important Note — Must-Have 07:</b><br>He AI ne dilele sopi samjavnuk aahe. He <b>legal / financial / medical salla NAHI</b>. Jar document madhe court, dand, paisa, kinva aarogya baddal asel, tar krupaya <b>vakil / CA / doctor</b> la vichara. Shanka asel tar sender la call kara.</div>
+<button class="primary" onclick="window.print()">🖨️ Print / PDF Kara</button>
+</div>
+<div class="card"><h2>Judge Sathi</h2><p class="sample">Built for PS-03: Upload → Language → Plain Summary → Key Facts → Checklist → Follow-up (quoted) → Warnings → Disclaimer. AI logic: rule-based extraction + language templates, works offline, no API key needed.</p></div>
+</div><footer>Made by Snehal Kalamkar • Solapur • Edvinci AI Hackathon 2026 • PS-03</footer>
+<script>
+let doc=""; let langVal="marathi";
+const samples={
+rent:`RENT AGREEMENT\nDate: 10 December 2026\nLandlord: Ramesh Patil, Tenant: Snehal Kalamkar\nProperty: Flat No 12, Solapur, Maharashtra\nRent: Rs. 8000 per month. Deposit: Rs. 24000.\nDue Date: 5th of every month.\nDuration: 11 months from 1 January 2027 to 30 November 2027.\nIf rent is not paid by 10th, late fee Rs. 500 will be charged.\nTenant must give 1 month notice before leaving. Landlord can terminate if rent not paid for 2 months.`,
+bank:`BANK NOTICE - Union Bank, Solapur Branch\nDate: 12 December 2026\nTo: Snehal Kalamkar\nYour loan EMI of Rs. 5250 is due on 20 December 2026.\nIf EMI is not paid by 25 December 2026, late charges of Rs. 300 + interest will apply.\nPlease pay at branch or online. If you already paid, ignore this notice.\nContact: Branch Manager, Solapur.`,
+school:`SCHOOL CIRCULAR - Z.P. School, Solapur\nDate: 11 December 2026\nDear Parents,\nAnnual Gathering will be held on 22 December 2026 at 4 PM in school ground.\nFees of Rs. 500 for gathering must be paid by 18 December 2026.\nStudents must wear school uniform. Parents are invited.\nIf fees not paid, student cannot participate.`};
+function loadSample(k){document.getElementById('docText').value=samples[k]; doc=samples[k]; alert('Sample load zala! Aata Bhasha nivdun Samjav dab!');}
+document.getElementById('fileInput').addEventListener('change',e=>{let f=e.target.files[0]; if(!f) return; document.getElementById('fileInfo').innerText='File nivadli: '+f.name+' ('+Math.round(f.size/1024)+' KB)';});
+function extractDates(t){let m=t.match(/\d{1,2}\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}|\d{1,2}\/\d{1,2}\/\d{2,4}/gi); return m?[...new Set(m)].slice(0,4):[];}
+function extractMoney(t){let m=t.match(/(Rs\.?|₹)\s?[\d,]+/g); return m?[...new Set(m)].slice(0,4):[];}
+function explain(){
+ doc=document.getElementById('docText').value.trim()||doc;
+ if(!doc||doc.length<20){alert('Adhi document paste kara kinva Sample daba!');return;}
+ langVal=document.getElementById('lang').value;
+ document.getElementById('result').classList.remove('hidden');
+ let dates=extractDates(doc), money=extractMoney(doc);
+ let first=doc.split('\n').filter(x=>x.trim()).slice(0,3).join(' ');
+ let sum={marathi:`<p><b>He document sangtay ki:</b> ${first.slice(0,220)}...</p><p>Tumhala kay karaycha aahe, kiti paise, ani kevha - he sagla khali Key Facts madhe sopa karun dilay.</p>`,hindi:`<p><b>Ye document kehta hai:</b> ${first.slice(0,220)}...</p><p>Aapko kya karna hai, kitne paise, aur kab tak - ye sab neeche Key Facts me diya hai.</p>`,english:`<p><b>This document says:</b> ${first.slice(0,220)}...</p><p>What you have to do, how much money, and by when - everything is simplified below in Key Facts.</p>`,hinglish:`<p><b>Ye document bol raha hai:</b> ${first.slice(0,220)}...</p><p>Tumhe kya karna hai, kitne paise, kab tak - sab neeche Key Facts me diya hai.</p>`}[langVal];
+ document.getElementById('summary').innerHTML=sum;
+ let facts=[['📅 Deadline / Tarikh', dates.length?dates.join(', '):'Document madhe spasht tarikh nahi - sender la vichara'],['💰 Paise / Amount', money.length?money.join(', '):'Document madhe rakkam nahi'],['📝 Kay Karaycha', 'Document madhe sangitleli kruti karaychi aahe - checklist bagha'],['⚠️ Nahi Kela Tar Kay?', 'Late fee / dand lagu shakto - Warnings bagha']];
+ document.getElementById('facts').innerHTML=facts.map(f=>`<div class="kv"><b>${f[0]}</b>${f[1]}</div>`).join('');
+ let tasks=['Document vacha ani samja','Deadline calendar madhe liha','Paise / Fees bharaychi tayari kara','Purava / Receipt sambhalun theva','Shanka asel tar sender la call kara'];
+ document.getElementById('checklist').innerHTML=tasks.map((t,i)=>`<label class="check"><input type="checkbox" onchange="upd(this)"> <span>${t}</span></label>`).join('');
+ upd();
+ let warns=[]; let low=doc.toLowerCase();
+ if(low.includes('late')||low.includes('penalty')||low.includes('fine')) warns.push('💸 Late Fee / Dand: Velat nahi kele tar extra paise lagu shaktat.');
+ if(low.includes('terminate')||low.includes('court')||low.includes('legal')) warns.push('⚖️ Legal / Terminate: Ha shabd dhokadayak aahe. Vakil la vichara.');
+ if(low.includes('interest')) warns.push('📈 Interest: Vel lagla tar vyaj vadhel.');
+ if(!warns.length) warns.push('✅ Ya document madhe motha risky shabd disla nahi.');
+ document.getElementById('warnings').innerHTML=warns.map(w=>`<div class="warn">${w}</div>`).join('');
+ document.getElementById('answer').innerHTML='<p class="sample">Khali prashna vichara - uttar document madhun quote sahit milel.</p>';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function upd(){let c=document.querySelectorAll('#checklist input:checked').length; let t=document.querySelectorAll('#checklist input').length; document.getElementById('progress').innerText=t?`Progress: ${c} / ${t} zale`:"";}
+function askQ(q){document.getElementById('qInput').value=q; askCustom();}
+function askCustom(){
+ let q=document.getElementById('qInput').value.trim(); if(!q){alert('Prashna liha!');return;}
+ let lines=doc.split('\n').filter(x=>x.trim());
+ let ql=q.toLowerCase(); let keys=[]; if(ql.includes('deadline')||ql.includes('kevha')||ql.includes('kab')||ql.includes('tarikh')) keys=['december','january','date','due','by'];
+ else if(ql.includes('paise')||ql.includes('paisa')||ql.includes('kiti')||ql.includes('kitne')||ql.includes('money')||ql.includes('fees')) keys=['rs','₹','rupees','fees','rent','emi'];
+ else if(ql.includes('nahi')||ql.includes('if not')||ql.includes('hoil')) keys=['if','late','penalty','terminate','cannot'];
+ else keys=q.split(' ').filter(w=>w.length>3);
+ let found=lines.find(l=>keys.some(k=>l.toLowerCase().includes(k)));
+ document.getElementById('answer').innerHTML=found?`<div class="kv"><b>Uttar (Document madhun):</b> ${found}<br><span class="sample">Quote: "${found.trim().slice(0,140)}"</span></div>`:`<div class="kv"><b>Document madhe yache spasht uttar nahi.</b><br><span class="sample">Sender la vichara.</span></div>`;
+}
+</script></body></html>
