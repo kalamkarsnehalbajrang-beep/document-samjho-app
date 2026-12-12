@@ -98,7 +98,4 @@ function askCustom(){
  else if(ql.includes('paise')||ql.includes('paisa')||ql.includes('kiti')||ql.includes('kitne')||ql.includes('money')||ql.includes('fees')) keys=['rs','₹','rupees','fees','rent','emi'];
  else if(ql.includes('nahi')||ql.includes('if not')||ql.includes('hoil')) keys=['if','late','penalty','terminate','cannot'];
  else keys=q.split(' ').filter(w=>w.length>3);
- let found=lines.find(l=>keys.some(k=>l.toLowerCase().includes(k)));
- document.getElementById('answer').innerHTML=found?`<div class="kv"><b>Uttar (Document madhun):</b> ${found}<br><span class="sample">Quote: "${found.trim().slice(0,140)}"</span></div>`:`<div class="kv"><b>Document madhe yache spasht uttar nahi.</b><br><span class="sample">Sender la vichara.</span></div>`;
-}
-</script></body></html>
+ let found=let found=lines.find(l=>l.includes('Rs.'));
